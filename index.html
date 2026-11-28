@@ -127,20 +127,20 @@
         </div>
       </div>
 
-      <!-- Solo Block Wins Counter + Cupboard QR + Task Editor -->
+      <!-- Solo Block Wins Counter + Cupboard QR + Where to Find Work + Task Editor -->
       <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-        <!-- Solo Block Wins Pill (Today & Total) -->
-        <div id="wins-display" class="flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-surface border-2 border-navy shadow-xs" title="Your completed 40-minute solo blocks saved on this device">
+        <!-- Solo Block Wins Pill (Today & Total + Wednesday Clinic Log Trigger) -->
+        <button id="open-history-modal-btn" type="button" class="btn-press flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-surface hover:bg-buff border-2 border-navy shadow-xs cursor-pointer text-left" title="View completed session log for Wednesday Clinic or undo an accidental tap">
           <span class="text-base" aria-hidden="true">⚡</span>
           <div class="leading-tight">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-inkSoft">Blocks Completed</div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-inkSoft">Blocks Completed • Log</div>
             <div class="font-mono text-xs sm:text-sm font-extrabold text-ink tabular-nums">
               Today: <span id="wins-today" class="text-tealBadge">0</span>
               <span class="text-inkSoft mx-1">•</span>
               Total: <span id="wins-total" class="text-navy">0</span>
             </div>
           </div>
-        </div>
+        </button>
 
         <!-- Cupboard QR & Poster Button -->
         <button id="open-qr-modal-btn" type="button" class="btn-press flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-buff hover:bg-buffDeep border-2 border-navy text-navy font-bold text-xs sm:text-sm shadow-xs cursor-pointer">
@@ -169,33 +169,46 @@
     </div>
   </header>
 
-  <!-- Filter Bar: Year Toggle ("Year 12", "Year 13", "All") + Low-Stakes Start Filter -->
+  <!-- Filter Bar: Year Toggle ("Year 12", "Year 13", "All") + Quick Module Opt-Outs + Low-Stakes Start Filter -->
   <section aria-label="Wheel filters" class="w-full bg-buff border-b-2 border-navy/25">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      <!-- Year Segmented Toggle -->
-      <div class="flex items-center gap-2 flex-wrap" role="group" aria-label="Select year group">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-inkSoft mr-1">Year:</span>
-        <button type="button" data-year-filter="Y12" class="year-btn btn-press px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-navy bg-surface hover:bg-buffDeep text-ink cursor-pointer">
-          Year 12
-        </button>
-        <button type="button" data-year-filter="Y13" class="year-btn btn-press px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-navy bg-surface hover:bg-buffDeep text-ink cursor-pointer">
-          Year 13
-        </button>
-        <button type="button" data-year-filter="ALL" class="year-btn btn-press px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-navy bg-navy text-surface cursor-pointer">
-          All
-        </button>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Year Segmented Toggle -->
+        <div class="flex items-center gap-2 flex-wrap" role="group" aria-label="Select year group">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-inkSoft mr-1">Year:</span>
+          <button type="button" data-year-filter="Y12" class="year-btn btn-press px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-navy bg-surface hover:bg-buffDeep text-ink cursor-pointer">
+            Year 12
+          </button>
+          <button type="button" data-year-filter="Y13" class="year-btn btn-press px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-navy bg-surface hover:bg-buffDeep text-ink cursor-pointer">
+            Year 13
+          </button>
+          <button type="button" data-year-filter="ALL" class="year-btn btn-press px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-navy bg-navy text-surface cursor-pointer">
+            All
+          </button>
+        </div>
+
+        <!-- Low-Stakes Start Filter + Active Segment Count -->
+        <div class="flex items-center justify-between md:justify-end gap-3 flex-wrap">
+          <button id="low-stakes-pill-btn" type="button" aria-pressed="false" class="btn-press flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-surface hover:bg-buffDeep border-2 border-navy text-xs sm:text-sm font-extrabold text-ink cursor-pointer">
+            <span id="low-stakes-dot" class="w-2.5 h-2.5 rounded-full bg-inkSoft/40"></span>
+            <span>Low-Stakes Start</span>
+          </button>
+
+          <span id="active-pool-badge" class="font-mono text-xs font-bold px-3 py-1.5 rounded-xl bg-surface border border-navy/35 text-navy tabular-nums">
+            0 blocks on wheel
+          </span>
+        </div>
       </div>
 
-      <!-- Low-Stakes Start Filter + Active Segment Count -->
-      <div class="flex items-center justify-between md:justify-end gap-3 flex-wrap">
-        <button id="low-stakes-pill-btn" type="button" aria-pressed="false" class="btn-press flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-surface hover:bg-buffDeep border-2 border-navy text-xs sm:text-sm font-extrabold text-ink cursor-pointer">
-          <span id="low-stakes-dot" class="w-2.5 h-2.5 rounded-full bg-inkSoft/40"></span>
-          <span>Low-Stakes Start</span>
+      <!-- Quick Opt-Out Module Toggles (stays unobtrusive right under Year/Low-Stakes bar) -->
+      <div class="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-navy/15">
+        <div class="flex items-center gap-1.5 flex-wrap" aria-label="Quick module opt-out toggles">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-inkSoft mr-1">Quick Module Toggle:</span>
+          <div id="module-optout-container" class="flex items-center gap-1.5 flex-wrap"></div>
+        </div>
+        <button id="reset-modules-btn" type="button" class="text-[11px] font-bold underline text-navy hover:text-navyDark cursor-pointer">
+          Enable all modules
         </button>
-
-        <span id="active-pool-badge" class="font-mono text-xs font-bold px-3 py-1.5 rounded-xl bg-surface border border-navy/35 text-navy tabular-nums">
-          0 blocks on wheel
-        </span>
       </div>
     </div>
   </section>
@@ -205,12 +218,17 @@
 
     <!-- Left Column: Spinning Wheel (6 cols) -->
     <section aria-label="Interactive 40-minute revision wheel" class="lg:col-span-6 bg-surface border-2 border-navy rounded-3xl p-4 sm:p-6 shadow-xs flex flex-col items-center">
-      <!-- Supportive Solo Note -->
-      <div class="w-full mb-4 px-4 py-2.5 rounded-2xl bg-buff border border-navy/25 flex items-center justify-between gap-2 text-xs sm:text-sm">
+      <!-- Supportive Solo Note + Phone-Free Study Line -->
+      <div class="w-full mb-3 px-4 py-2.5 rounded-2xl bg-buff border border-navy/25 flex items-center justify-between gap-2 text-xs sm:text-sm">
         <p class="text-ink font-medium">
           <strong class="font-extrabold text-navy">Solo 40-min session:</strong> Tap <em>Low-Stakes Start</em> for structured entry blocks before cold timed exam sets.
         </p>
         <span class="hidden sm:inline-block text-xs font-extrabold text-amberAccent shrink-0">Grade C+ Builder</span>
+      </div>
+
+      <div class="w-full mb-4 px-3.5 py-2 rounded-xl bg-cream border border-navy/20 text-xs text-inkSoft flex items-center justify-between gap-2 flex-wrap">
+        <span><strong class="text-navy font-bold">Phone in another room while you work</strong> — 40 minutes of full focus (Spacebar spins or starts/pauses).</span>
+        <span class="font-mono text-[11px] font-bold text-ink">R / A / G Wheel</span>
       </div>
 
       <!-- Wheel Stage -->
@@ -240,9 +258,16 @@
         </button>
       </div>
 
+      <!-- RAG Legend for Wheel Slices -->
+      <div class="mt-3 flex items-center justify-center gap-3 flex-wrap text-[11px] font-bold text-inkSoft">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#FEE2E2] border border-navy/40"></span>Red</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#FEF3C7] border border-navy/40"></span>Amber (Light Yellow)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-[#DCFCE7] border border-navy/40"></span>Green</span>
+      </div>
+
       <!-- Empty Filter Notice -->
       <div id="empty-pool-box" class="hidden mt-4 w-full p-4 rounded-2xl bg-buff border-2 border-amberAccent text-ink text-xs sm:text-sm font-medium text-center">
-        No active revision blocks match that filter. Try switching to <strong>All</strong>, turning off <strong>Low-Stakes Start</strong>, or enabling/adding blocks in <strong>Edit Tasks</strong>.
+        No active revision blocks match that filter. Try switching to <strong>All</strong>, turning off <strong>Low-Stakes Start</strong>, re-enabling modules above, or editing blocks in <strong>Edit Tasks</strong>.
       </div>
     </section>
 
@@ -251,7 +276,7 @@
       <!-- Selected 40-Minute Block Card -->
       <div>
         <!-- Badges: Year, Module, Format -->
-        <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span id="card-year-badge" class="px-2.5 py-1 rounded-lg bg-navy text-surface text-xs font-extrabold uppercase tracking-wider">
               AQA 7408
@@ -263,6 +288,20 @@
           <span id="card-format-badge" class="px-2.5 py-1 rounded-lg bg-tealBadge/15 border border-tealBadge text-tealBadge text-xs font-extrabold">
             40-Min Solo Block
           </span>
+        </div>
+
+        <!-- Specification Reference & RAG Confidence Selector -->
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-3 px-3 py-2 rounded-xl bg-cream border border-navy/25">
+          <div class="text-xs font-semibold text-inkSoft min-w-0">
+            <span class="font-extrabold uppercase tracking-wider text-navy text-[10px] mr-1.5">AQA Spec:</span>
+            <span id="card-spec-ref" class="text-ink font-bold">3.1–3.12 AQA A-Level Physics (7408)</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0" role="group" aria-label="Confidence RAG rating for this block">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-inkSoft mr-1">RAG:</span>
+            <button type="button" data-rag="RED" class="rag-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold border border-rose-800/40 bg-[#FEE2E2] text-rose-900 cursor-pointer">R</button>
+            <button type="button" data-rag="AMBER" class="rag-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold border border-amber-700/40 bg-[#FEF3C7] text-amber-950 cursor-pointer">A</button>
+            <button type="button" data-rag="GREEN" class="rag-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold border border-emerald-800/40 bg-[#DCFCE7] text-emerald-950 cursor-pointer">G</button>
+          </div>
         </div>
 
         <!-- Block Title -->
@@ -296,12 +335,12 @@
             Where to Find It (Starting Point)
           </div>
           <p id="card-task-where" class="text-xs sm:text-sm text-ink font-semibold leading-snug">
-            Open the <strong>Where to Find Work</strong> guide above for topic PPQs on Physics &amp; Maths Tutor, AQA past papers, Science Shorts / Physics Online / ZPhysics videos, or grab equipment from the cupboard / class folder.
+            Open the <strong>Where to Find Work</strong> guide above for topic PPQs on Physics &amp; Maths Tutor, AQA past papers, Science Shorts / Physics Online / ZPhysics videos, or grab equipment from the cupboard.
           </p>
         </div>
 
         <!-- Mark-Scheme / Self-Check Prompt -->
-        <div class="bg-amberAccent/10 border border-amberAccent/50 rounded-2xl px-4 py-3">
+        <div class="bg-amberAccent/10 border border-amberAccent/50 rounded-2xl px-4 py-3 mb-2.5">
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-amberAccent mb-0.5">
             Mark-Scheme / Self-Check Prompt
           </div>
@@ -309,11 +348,16 @@
             Before finishing your 40 minutes, check units, significant figures, and exact AQA mark-scheme phrases.
           </p>
         </div>
+
+        <!-- Subtle Wednesday Clinic Reminder Line -->
+        <p class="text-xs text-inkSoft font-medium px-1">
+          Bring your completed, marked work (and your phone log if needed) to <strong class="text-navy font-bold">Wednesday Clinic</strong> for sign-off.
+        </p>
       </div>
 
       <!-- 40-Minute Session Timer Box -->
       <div id="timer-panel" class="bg-cream border-2 border-navy rounded-2xl p-4">
-        <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-xs font-extrabold uppercase tracking-wider text-inkSoft">
               Session Timer
@@ -328,6 +372,11 @@
           <span id="timer-status-label" class="text-xs font-extrabold text-tealBadge">
             Ready (40:00)
           </span>
+        </div>
+
+        <!-- Phase Indicator Line (no audio chimes) -->
+        <div id="timer-phase-label" class="text-xs font-bold text-navy mb-2">
+          Phase 1 of 3: Setup &amp; target check
         </div>
 
         <!-- Digital Countdown Display + Controls -->
@@ -361,11 +410,57 @@
         </button>
       </div>
 
-      <!-- Subtle Toast Feedback Banner -->
-      <div id="feedback-toast" class="hidden px-4 py-2.5 rounded-xl bg-navy text-surface text-xs sm:text-sm font-semibold text-center">
+      <!-- Subtle Toast Feedback Banner (with optional Undo link) -->
+      <div id="feedback-toast" class="hidden px-4 py-2.5 rounded-xl bg-navy text-surface text-xs sm:text-sm font-semibold flex items-center justify-between gap-3">
+        <span id="feedback-toast-text"></span>
+        <button id="toast-undo-btn" type="button" class="hidden underline font-extrabold text-buff hover:text-surface shrink-0 cursor-pointer">
+          Undo
+        </button>
       </div>
     </section>
   </main>
+
+  <!-- Session History & Wednesday Clinic Log Modal -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="bg-surface border-2 border-navy rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-5 py-4 bg-buff border-b-2 border-navy flex items-center justify-between gap-3">
+        <div>
+          <h2 id="history-modal-title" class="text-lg sm:text-xl font-black text-ink">
+            Completed Blocks &amp; Wednesday Clinic Log
+          </h2>
+          <p class="text-xs sm:text-sm text-inkSoft">
+            Recent completed blocks saved on this device. Tap <strong>Undo</strong> to reverse an accidental completion.
+          </p>
+        </div>
+        <button id="close-history-modal-btn" type="button" aria-label="Close session log" class="btn-press w-9 h-9 rounded-xl bg-surface hover:bg-buffDeep border-2 border-navy font-bold text-ink flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-2xl bg-buff border border-navy/30">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-inkSoft">Completed Today</div>
+            <div id="modal-wins-today" class="font-mono text-2xl font-black text-tealBadge tabular-nums">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-buff border border-navy/30">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-inkSoft">All-Time Total</div>
+            <div id="modal-wins-total" class="font-mono text-2xl font-black text-navy tabular-nums">0</div>
+          </div>
+        </div>
+
+        <div id="history-log-list" class="space-y-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-buff/60 border-t border-navy/20 flex justify-end">
+        <button id="done-history-modal-btn" type="button" class="btn-press px-5 py-2 rounded-xl bg-navy hover:bg-navyDark text-surface font-extrabold text-xs sm:text-sm cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Cupboard QR & Printable Poster Modal -->
   <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
@@ -416,7 +511,7 @@
       <div class="mt-4 space-y-3 no-print">
         <div>
           <label for="qr-custom-url-input" class="block text-xs font-extrabold uppercase tracking-wider text-inkSoft mb-1">
-            Target URL for QR Code (defaults to current page)
+            Target URL for QR Code (defaults to clean current page)
           </label>
           <div class="flex gap-2">
             <input id="qr-custom-url-input" type="url" class="flex-1 px-3 py-2 rounded-xl bg-buff border-2 border-navy text-xs sm:text-sm font-mono text-ink focus:outline-none" placeholder="https://..." />
@@ -458,29 +553,71 @@
       <div class="mt-4 space-y-3 text-xs sm:text-sm text-ink">
         <div class="p-4 rounded-2xl bg-buff border border-navy/35">
           <div class="font-black text-navy uppercase tracking-wider text-xs mb-1">1. Topic-by-Topic PPQs &amp; Mark Schemes</div>
-          <p class="leading-relaxed">
-            Go to <strong>Physics &amp; Maths Tutor (PMT) &rarr; A-Level Physics (AQA)</strong> and pick the exact topic or module shown on your spun block. Always open the matching mark scheme alongside or right after so you can check AQA wording and method marks.
+          <p class="leading-relaxed mb-2">
+            Pick the exact topic or module shown on your spun block and always check the mark scheme so you catch AQA wording and method marks.
           </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.physicsandmathstutor.com/physics-revision/a-level-aqa/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-surface hover:bg-buffDeep border border-navy font-bold text-xs text-navy">
+              PMT AQA A-Level Physics ↗
+            </a>
+            <a href="https://www.aqa.org.uk/subjects/physics/a-level/physics-7408/assessment-resources" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-surface hover:bg-buffDeep border border-navy font-bold text-xs text-navy">
+              AQA 7408 Past Papers &amp; MS ↗
+            </a>
+          </div>
         </div>
 
         <div class="p-4 rounded-2xl bg-buff border border-navy/35">
-          <div class="font-black text-navy uppercase tracking-wider text-xs mb-1">2. Full Past Papers &amp; Class/Department Folder</div>
-          <p class="leading-relaxed">
-            Use the <strong>AQA Past Papers &amp; Mark Schemes</strong> page for full timed papers, or check your <strong>class Teams / Google Classroom / shared department folder</strong> for teacher-selected question packs, required practical sheets, and formula/unit drills.
+          <div class="font-black text-navy uppercase tracking-wider text-xs mb-1">2. Official AQA Formulae &amp; Glossary</div>
+          <p class="leading-relaxed mb-2">
+            Use the official AQA data &amp; formulae booklet for constants and equations, and the AQA subject vocabulary sheet for exam definitions alongside your mark-scheme checks.
           </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.aqa.org.uk/subjects/physics/a-level/physics-7408/specification" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-surface hover:bg-buffDeep border border-navy font-bold text-xs text-navy">
+              AQA 7408 Spec, Formulae &amp; Vocabulary ↗
+            </a>
+          </div>
         </div>
 
         <div class="p-4 rounded-2xl bg-buff border border-navy/35">
-          <div class="font-black text-navy uppercase tracking-wider text-xs mb-1">3. Bite-Sized Concept Videos &amp; Big-Idea Critique</div>
-          <p class="leading-relaxed">
-            Search the topic on <strong>Physics Online</strong>, <strong>Science Shorts</strong>, or <strong>ZPhysics</strong> on YouTube for fast concept recaps and required practical walk-throughs. For big-picture physics blocks, pick a <strong>Veritasium</strong> video and write a 5-point AQA 7408 critique.
+          <div class="font-black text-navy uppercase tracking-wider text-xs mb-1">3. Interactive Physics Simulations (PhET &amp; oPhysics)</div>
+          <p class="leading-relaxed mb-2">
+            Test <em>"what happens if frequency, resistance, or damping changes?"</em> visually before doing multi-step calculations.
           </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://phet.colorado.edu/en/simulations/filter?subjects=physics" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-surface hover:bg-buffDeep border border-navy font-bold text-xs text-navy">
+              PhET Physics Simulations ↗
+            </a>
+            <a href="https://ophysics.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-surface hover:bg-buffDeep border border-navy font-bold text-xs text-navy">
+              oPhysics Interactive Models ↗
+            </a>
+          </div>
         </div>
 
         <div class="p-4 rounded-2xl bg-buff border border-navy/35">
-          <div class="font-black text-navy uppercase tracking-wider text-xs mb-1">4. Cupboard &amp; Desk Gear (Flashcards, Whiteboards &amp; Calculators)</div>
+          <div class="font-black text-navy uppercase tracking-wider text-xs mb-1">4. Bite-Sized Concept Videos &amp; Big-Idea Critique</div>
+          <p class="leading-relaxed mb-2">
+            Search the topic for fast concept recaps and required practical walk-throughs, or pick a Veritasium clip for a 5-point AQA 7408 critique.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.youtube.com/@PhysicsOnline" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-surface hover:bg-buffDeep border border-navy font-bold text-xs text-navy">
+              Physics Online ↗
+            </a>
+            <a href="https://www.youtube.com/@ScienceShorts" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-surface hover:bg-buffDeep border border-navy font-bold text-xs text-navy">
+              Science Shorts ↗
+            </a>
+            <a href="https://www.youtube.com/@ZPhysics" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-surface hover:bg-buffDeep border border-navy font-bold text-xs text-navy">
+              ZPhysics ↗
+            </a>
+            <a href="https://www.youtube.com/@veritasium" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-surface hover:bg-buffDeep border border-navy font-bold text-xs text-navy">
+              Veritasium ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-buff border border-navy/35">
+          <div class="font-black text-navy uppercase tracking-wider text-xs mb-1">5. Cupboard &amp; Desk Gear</div>
           <p class="leading-relaxed">
-            Grab <strong>blank flashcards, mini-whiteboards, whiteboard markers, and a scientific calculator</strong> from the cupboard/tray right where you scanned the QR code—no need to guess where supplies are kept.
+            Grab <strong>blank flashcards, mini-whiteboards, whiteboard markers, and a scientific calculator</strong> from the cupboard/tray right where you scanned the QR code.
           </p>
         </div>
       </div>
@@ -547,6 +684,7 @@
                 <option value="Module PPQ Set">Module PPQ Set</option>
                 <option value="Closed -> Open Book/Time Sprint">Closed -&gt; Open Book/Time Sprint</option>
                 <option value="Physics Online + Active Recall">Physics Online + Active Recall</option>
+                <option value="Simulation + Prediction Check">Simulation + Prediction Check</option>
                 <option value="Veritasium + 5-Point AQA Critique">Veritasium + 5-Point AQA Critique</option>
                 <option value="Flashcards + Look-Cover-Write">Flashcards + Look-Cover-Write</option>
                 <option value="Whiteboard Brain-Dump & Check">Whiteboard Brain-Dump &amp; Check</option>
@@ -564,6 +702,21 @@
             <div>
               <label for="task-pacing-input" class="block text-xs font-bold text-ink mb-1">40-Min Pacing Breakdown</label>
               <input id="task-pacing-input" type="text" placeholder="e.g. 5m setup • 25m PPQs • 10m mark scheme" class="w-full px-3 py-2 rounded-xl bg-surface border-2 border-navy text-sm text-ink" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="task-spec-input" class="block text-xs font-bold text-ink mb-1">AQA Specification Reference</label>
+              <input id="task-spec-input" type="text" placeholder="e.g. 3.3.2 Progressive & stationary waves" class="w-full px-3 py-2 rounded-xl bg-surface border-2 border-navy text-sm text-ink" />
+            </div>
+            <div>
+              <label for="task-rag-input" class="block text-xs font-bold text-ink mb-1">Confidence / Wheel Colour (RAG)</label>
+              <select id="task-rag-input" class="w-full px-3 py-2 rounded-xl bg-surface border-2 border-navy text-sm font-semibold text-ink">
+                <option value="RED" selected>Red</option>
+                <option value="AMBER">Amber (Light Yellow)</option>
+                <option value="GREEN">Green</option>
+              </select>
             </div>
           </div>
 
@@ -586,7 +739,7 @@
 
           <div>
             <label for="task-where-input" class="block text-xs font-bold text-ink mb-1">Where to Find It (Starting-Point Hint)</label>
-            <input id="task-where-input" type="text" placeholder="e.g. PMT -> AQA Physics -> Waves, or grab a whiteboard & blank flashcards from the cupboard" class="w-full px-3 py-2 rounded-xl bg-surface border-2 border-navy text-sm text-ink" />
+            <input id="task-where-input" type="text" placeholder="e.g. PMT -> AQA Physics -> Waves, PhET, or grab a whiteboard from the cupboard" class="w-full px-3 py-2 rounded-xl bg-surface border-2 border-navy text-sm text-ink" />
           </div>
 
           <div class="pt-1 flex justify-end">
@@ -637,54 +790,66 @@
   <script>
     /**
      * 40-Minute Physics Revision Wheel — AQA A-Level Physics (7408)
-     * Solo 40-minute revision session wheel with Year 12 / Year 13 / All + Low-Stakes Start filter,
-     * 40:00 countdown timer, localStorage block completion tracking, task editor, and cupboard QR poster.
+     * Solo 40-minute revision session wheel with Year 12 / Year 13 / All + Module opt-outs + Low-Stakes Start filter,
+     * RAG wheel colouring (Red / Light Yellow Amber / Green), AQA spec refs, Date.now() timer + Wake Lock,
+     * phase labels, session history log with undo, task editor, and cupboard QR poster.
      */
     (function () {
       'use strict';
 
+      const SCHEMA_VERSION = 3;
+
       const STORAGE_KEYS = {
+        VERSION: 'aqa7408_40min_wheel_version_v1',
         TASKS: 'aqa7408_40min_wheel_tasks_v1',
         WINS: 'aqa7408_40min_wheel_wins_v1',
+        HISTORY: 'aqa7408_40min_wheel_history_v1',
+        OPTED_OUT_MODULES: 'aqa7408_40min_wheel_optout_mods_v1',
         CUSTOM_QR_URL: 'aqa7408_40min_wheel_qr_url_v1',
       };
 
       const DEFAULT_TIMER_SECONDS = 40 * 60; // 40 minutes
       let sessionDurationSeconds = DEFAULT_TIMER_SECONDS;
 
-      // 30 varied 40-minute solo revision blocks across Y12 (3.1-3.5), Y13 (3.6-3.8 + 3.12 Turning Points), and Both
+      // 31 varied 40-minute solo revision blocks across Y12 (3.1-3.5), Y13 (3.6-3.8 + 3.12 Turning Points), and Both
       const DEFAULT_TASKS = [
-        // --- YEAR 12: 3.1 Measurements & Their Errors ---
         {
           id: 'y12-3-1-errors-ppq',
           year: 'Y12',
           module: '3.1 Measurements & Errors',
+          spec: '3.1.1–3.1.3 Estimation, uncertainties & errors',
+          rag: 'RED',
+          shortLabel: '3.1 Uncertainties PPQ',
           format: 'Module PPQ Set',
           pacing: '5 min error rules recap • 25 min PPQs • 10 min mark-scheme audit',
           lowStakes: false,
           title: '3.1 Uncertainties & Error Bars PPQ Set',
           detail: 'Complete 20–25 marks of AQA uncertainties, gradient error-bar, and percentage uncertainty questions, then mark in a contrasting colour.',
           tip: 'Check whether percentage uncertainties add for products/quotients and multiply by n for powers.',
-          where: 'Physics & Maths Tutor (AQA A-Level Physics) -> Uncertainties & Errors topic PPQs + mark scheme, or class folder.'
+          where: 'Physics & Maths Tutor (AQA A-Level Physics) -> Uncertainties & Errors topic PPQs + mark scheme.'
         },
         {
           id: 'y12-3-1-rp1-2-walkthrough',
           year: 'Y12',
           module: '3.1 Measurements & Errors',
+          spec: '3.1.2/3.1.3 & Required Practicals 1 & 2',
+          rag: 'RED',
+          shortLabel: '3.1 RP1/RP2 Method',
           format: 'Required Practical & Errors',
           pacing: '5 min apparatus sketch • 25 min uncertainty & method plan • 10 min mark check',
           lowStakes: true,
           title: 'RP1 / RP2 Method, Uncertainties & Improvements',
-          detail: 'Walk through a required practical (e.g. stationary waves or Young slits/grating): list key readings, biggest uncertainty source, and how to reduce it.',
+          detail: 'Walk through a required practical (stationary waves or Young slits/diffraction grating): list key readings, biggest uncertainty source, and how to reduce it.',
           tip: 'State how repeating/averaging or measuring across multiple fringes/loops reduces percentage uncertainty.',
-          where: 'Class folder RP1/RP2 sheet or PMT Required Practical notes + Physics Online / Science Shorts practical video.'
+          where: 'PMT Required Practical notes or Physics Online / Science Shorts practical video.'
         },
-
-        // --- YEAR 12: 3.2 Particles & Radiation ---
         {
           id: 'y12-3-2-particles-ppq',
           year: 'Y12',
           module: '3.2 Particles & Radiation',
+          spec: '3.2.1–3.2.2 Particles, antiparticles, photons & quanta',
+          rag: 'RED',
+          shortLabel: '3.2 Photoelectric PPQ',
           format: 'Module PPQ Set',
           pacing: '5 min equations & conservation laws • 25 min PPQs • 10 min mark scheme',
           lowStakes: false,
@@ -697,84 +862,114 @@
           id: 'y12-3-2-po-quantum',
           year: 'Y12',
           module: '3.2 Particles & Radiation',
+          spec: '3.2.2 Energy levels, photon emission & wave-particle duality',
+          rag: 'RED',
+          shortLabel: '3.2 Quanta & Recall',
           format: 'Physics Online + Active Recall',
           pacing: '5 min blank-page start • 20 min Physics Online + notes • 15 min closed-note recall',
           lowStakes: true,
           title: 'Physics Online: Photoelectric, Energy Levels & Quanta',
           detail: 'Watch Physics Online videos on photoelectric effect, line spectra, and electron diffraction; write structured notes, then test yourself from memory.',
           tip: 'Distinguish clearly between photon absorption (one photon = one electron) and discrete energy transitions.',
-          where: 'YouTube -> Physics Online (or Science Shorts / ZPhysics) -> Photoelectric Effect, Energy Levels & Wave-Particle Duality.'
+          where: 'YouTube -> Physics Online (or Science Shorts / ZPhysics) -> Photoelectric Effect & Energy Levels.'
         },
         {
           id: 'y12-3-2-flashcards',
           year: 'Y12',
           module: '3.2 Particles & Radiation',
+          spec: '3.2.1–3.2.2 Key definitions & quantum rules',
+          rag: 'RED',
+          shortLabel: '3.2 Particle Cards',
           format: 'Flashcards + Look-Cover-Write',
           pacing: '15 min make 12 cards • 15 min Look-Cover-Write-Check • 10 min re-test misses',
           lowStakes: true,
           title: '3.2 Make & Drill 12 Particle Definition Cards',
           detail: 'Create or drill 12 flashcards (specific charge, isotope, annihilation, pair production, hadron, lepton, strangeness, work function, threshold frequency, stopping potential, excitation, ionisation).',
           tip: 'Keep exact AQA trigger phrases on every card, such as "minimum frequency/energy required".',
-          where: 'Grab blank flashcards from the cupboard/tray + check your Y12 Definitions Pack or notes.'
+          where: 'Grab blank flashcards from the cupboard + check AQA 7408 vocabulary / your notes.'
         },
-
-        // --- YEAR 12: 3.3 Waves ---
         {
           id: 'y12-3-3-waves-sprint',
           year: 'Y12',
           module: '3.3 Waves',
+          spec: '3.3.1–3.3.2 Progressive/stationary waves & interference',
+          rag: 'RED',
+          shortLabel: '3.3 Waves Sprint PPQ',
           format: 'Closed -> Open Book/Time Sprint',
           pacing: '15 min closed-book/timed PPQs • 10 min open-book repair • 15 min mark scheme',
           lowStakes: false,
           title: '3.3 Waves Sprint: Closed-to-Open Book PPQs',
           detail: 'Attempt progressive/stationary wave and diffraction grating PPQs closed-book for 15 minutes, open your notes to fix stuck parts, then mark with AQA MS.',
           tip: 'Check λ, path difference, and whether a stationary wave has nodes/antinodes vs energy transfer.',
-          where: 'Physics & Maths Tutor -> Waves topic PPQs + mark scheme, and keep your notes closed for the first 15 mins.'
+          where: 'Physics & Maths Tutor -> Waves topic PPQs + mark scheme, and keep notes closed for the first 15 mins.'
         },
         {
           id: 'y12-3-3-whiteboard-waves',
           year: 'Y12',
           module: '3.3 Waves',
+          spec: '3.3.2 Interference, diffraction & total internal reflection',
+          rag: 'RED',
+          shortLabel: '3.3 Waves Whiteboard',
           format: 'Whiteboard Brain-Dump & Check',
           pacing: '15 min whiteboard brain-dump • 15 min labelled diagrams • 10 min notes comparison',
           lowStakes: true,
           title: '3.3 Whiteboard Dump: Superposition, Slits & TIR',
           detail: 'Brain-dump everything you know on superposition, Young’s fringes, diffraction gratings, and total internal reflection on a whiteboard, then add missing details in a second colour.',
           tip: 'Write w = λD/s and d sin θ = nλ clearly and note what happens if λ or slit separation changes.',
-          where: 'Grab a mini-whiteboard & 2 different-coloured pens from the cupboard/tray, then check your Waves notes.'
+          where: 'Grab a mini-whiteboard & 2 different-coloured pens from the cupboard, then check your Waves notes.'
         },
-
-        // --- YEAR 12: 3.4 Mechanics & Materials ---
+        {
+          id: 'y12-3-3-sim-waves',
+          year: 'Y12',
+          module: '3.3 Waves',
+          spec: '3.3.1–3.3.2 Wave superposition & diffraction models',
+          rag: 'RED',
+          shortLabel: '3.3 Wave Sim Check',
+          format: 'Simulation + Prediction Check',
+          pacing: '10 min predict & sketch • 15 min test in PhET/oPhysics • 15 min AQA question link',
+          lowStakes: true,
+          title: '3.3 Sim Check: Wave Interference & Gratings',
+          detail: 'Predict how fringe spacing or wave amplitude changes when wavelength, slit width, or source separation alters; test in PhET/oPhysics and answer 2 short AQA-style questions.',
+          tip: 'Connect visual fringe spacing directly to w = λD/s or d sin θ = nλ.',
+          where: 'Open PhET or oPhysics via Where to Find Work (Wave Interference / Diffraction) + PMT Waves questions.'
+        },
         {
           id: 'y12-3-4-mechanics-ppq',
           year: 'Y12',
           module: '3.4 Mechanics & Materials',
+          spec: '3.4.1–3.4.2 Force, momentum, energy & materials',
+          rag: 'RED',
+          shortLabel: '3.4 Mechanics PPQ',
           format: 'Module PPQ Set',
           pacing: '5 min free-body/SUVAT setup • 25 min PPQs • 10 min mark-scheme check',
           lowStakes: false,
           title: '3.4 Forces, Projectiles, Momentum & Young Modulus PPQ',
           detail: 'Complete a mixed 3.4 PPQ set covering resolved forces, projectiles, impulse/conservation of momentum, and stress-strain/Young modulus.',
           tip: 'Resolve horizontal and vertical motion independently; check whether collisions are elastic or inelastic.',
-          where: 'Physics & Maths Tutor -> Mechanics & Materials topic PPQs + mark scheme, or class folder.'
+          where: 'Physics & Maths Tutor -> Mechanics & Materials topic PPQs + mark scheme.'
         },
         {
           id: 'y12-3-4-rp3-youngs',
           year: 'Y12',
           module: '3.4 Mechanics & Materials',
+          spec: '3.4.2 Young modulus & Required Practical 3',
+          rag: 'RED',
+          shortLabel: '3.4 RP3 Youngs',
           format: 'Required Practical & Errors',
           pacing: '5 min setup & formula • 25 min method, graph & uncertainty analysis • 10 min MS check',
           lowStakes: true,
           title: 'RP3 Young Modulus: Method, Gradient & Uncertainties',
           detail: 'Review the Young modulus wire experiment: original length L, diameter d (micrometer repeats), load-extension graph gradient, and percentage uncertainty.',
           tip: 'Remember area A = πd²/4 (or πr²) and diameter carries a factor of 2 in percentage uncertainty.',
-          where: 'Class folder RP3 sheet or PMT Required Practical notes + Physics Online / Science Shorts RP3 clip.'
+          where: 'PMT Required Practical notes or Physics Online / Science Shorts RP3 video.'
         },
-
-        // --- YEAR 12: 3.5 Electricity ---
         {
           id: 'y12-3-5-electricity-ppq',
           year: 'Y12',
           module: '3.5 Electricity',
+          spec: '3.5.1 Current/pd, resistivity, circuits & emf',
+          rag: 'RED',
+          shortLabel: '3.5 Circuits PPQ',
           format: 'Module PPQ Set',
           pacing: '5 min circuit rules check • 25 min PPQs • 10 min mark-scheme audit',
           lowStakes: false,
@@ -786,45 +981,70 @@
         {
           id: 'y12-3-5-formula-units-y12',
           year: 'Y12',
-          module: '3.1–3.5 Y12 Core Maths',
+          module: '3.5 Electricity',
+          spec: '3.1–3.5 Y12 SI units, prefixes & formula handling',
+          rag: 'RED',
+          shortLabel: 'Y12 Units & Formula',
           format: 'Formula & Unit Conversion Drill',
-          pacing: '10 min unit & prefix conversions • 20 min equation & rearrangement drill • 10 min check',
+          pacing: '10 min prefix & unit conversions • 20 min equation & rearrangement drill • 10 min check',
           lowStakes: true,
           title: 'Y12 Formula, Rearrangement & Unit Drill',
           detail: 'Practise converting prefixes (n, μ, m, k, M, G), rearranging key Y12 equations, and substituting cleanly without dropping powers of ten.',
           tip: 'Always write the rearranged algebraic symbol formula before substituting numbers.',
-          where: 'AQA Physics formula sheet + class folder unit/equation drill or PMT calculation questions.'
+          where: 'AQA 7408 formula sheet + PMT calculation questions.'
         },
-
-        // --- YEAR 13: 3.6 Further Mechanics & Thermal Physics ---
+        {
+          id: 'y12-3-5-po-circuits',
+          year: 'Y12',
+          module: '3.5 Electricity',
+          spec: '3.5.1 Potential dividers & internal resistance',
+          rag: 'RED',
+          shortLabel: '3.5 Dividers & EMF',
+          format: 'Physics Online + Active Recall',
+          pacing: '5 min circuit puzzle • 20 min Physics Online + notes • 15 min closed-note recall',
+          lowStakes: true,
+          title: 'Physics Online: Potential Dividers & Internal Resistance',
+          detail: 'Watch Physics Online videos on potential dividers and internal resistance; write neat notes and recreate the ε = V + Ir graph explanation from memory.',
+          tip: 'Terminal pd V = ε − Ir: as current I increases, lost volts Ir increases so V drops.',
+          where: 'YouTube -> Physics Online (or Science Shorts / ZPhysics) -> Potential Dividers & Internal Resistance.'
+        },
         {
           id: 'y13-3-6-shm-circular-ppq',
           year: 'Y13',
           module: '3.6 Further Mechanics & Thermal',
+          spec: '3.6.1 Circular motion & 3.6.2 Simple harmonic motion',
+          rag: 'RED',
+          shortLabel: '3.6 SHM & Circular',
           format: 'Module PPQ Set',
           pacing: '5 min ω & SHM equations • 25 min PPQs • 10 min mark-scheme review',
           lowStakes: false,
           title: '3.6 Circular Motion, SHM & Resonance PPQ Set',
           detail: 'Tackle AQA PPQs on angular speed, centripetal force, SHM (a = −ω²x, mass-spring, pendulum), and resonance/damping, then mark thoroughly.',
           tip: 'Check radian mode on your calculator whenever using cos(ωt) or sin(ωt)!',
-          where: 'Physics & Maths Tutor -> Further Mechanics topic PPQs + mark scheme, or class folder.'
+          where: 'Physics & Maths Tutor -> Further Mechanics topic PPQs + mark scheme.'
         },
         {
           id: 'y13-3-6-thermal-sprint',
           year: 'Y13',
           module: '3.6 Further Mechanics & Thermal',
+          spec: '3.6.2 Thermal energy transfer & ideal gases',
+          rag: 'RED',
+          shortLabel: '3.6 Thermal Sprint',
           format: 'Closed -> Open Book/Time Sprint',
           pacing: '15 min closed-book thermal PPQs • 10 min open-book repair • 15 min mark scheme',
           lowStakes: false,
           title: '3.6 Thermal & Ideal Gas Sprint (Closed -> Open Book)',
           detail: 'Do 15 minutes closed-book on Q = mcΔθ, Q = ml, pV = nRT = NkT, and kinetic theory, then use notes to fix gaps and mark against AQA.',
           tip: 'Convert °C to K (+273.15) for gas laws, whereas Δθ in K and °C is identical.',
-          where: 'Physics & Maths Tutor -> Thermal Physics topic PPQs + mark scheme, then check your notes.'
+          where: 'Physics & Maths Tutor -> Thermal Physics topic PPQs + mark scheme, then check notes.'
         },
         {
           id: 'y13-3-6-po-thermal-shm',
           year: 'Y13',
           module: '3.6 Further Mechanics & Thermal',
+          spec: '3.6.2 Molecular kinetic theory model & forced resonance',
+          rag: 'RED',
+          shortLabel: '3.6 Kinetic & Res.',
           format: 'Physics Online + Active Recall',
           pacing: '5 min key questions • 20 min Physics Online + notes • 15 min closed-note recall',
           lowStakes: true,
@@ -833,12 +1053,13 @@
           tip: 'Know all core kinetic theory assumptions and why increasing damping lowers resonant amplitude/frequency.',
           where: 'YouTube -> Physics Online (or Science Shorts / ZPhysics) -> Kinetic Theory & Resonance.'
         },
-
-        // --- YEAR 13: 3.7 Fields & Their Consequences ---
         {
           id: 'y13-3-7-grav-elec-ppq',
           year: 'Y13',
           module: '3.7 Fields',
+          spec: '3.7.1–3.7.3 Gravitational & electric fields',
+          rag: 'RED',
+          shortLabel: '3.7 Grav & Elec PPQ',
           format: 'Module PPQ Set',
           pacing: '5 min radial vs uniform comparison • 25 min PPQs • 10 min mark scheme',
           lowStakes: false,
@@ -851,18 +1072,24 @@
           id: 'y13-3-7-capacitors-whiteboard',
           year: 'Y13',
           module: '3.7 Fields',
+          spec: '3.7.4 Capacitance, dielectrics & exponential decay',
+          rag: 'RED',
+          shortLabel: '3.7 Capacitors Dump',
           format: 'Whiteboard Brain-Dump & Check',
           pacing: '15 min whiteboard brain-dump • 15 min exponential & log graphs • 10 min notes check',
           lowStakes: true,
           title: '3.7 Whiteboard Dump: Capacitors, RC Decay & Dielectrics',
           detail: 'Brain-dump capacitor equations, energy stored, dielectrics, and exponential charge/discharge curves on a whiteboard, then check against your notes.',
           tip: 'Time constant τ = RC is the time for charge, pd, or current to fall to 1/e (≈ 37%) of initial value.',
-          where: 'Grab a mini-whiteboard & markers from the cupboard/tray, then check your Capacitors notes.'
+          where: 'Grab a mini-whiteboard & markers from the cupboard, then check your Capacitors notes.'
         },
         {
           id: 'y13-3-7-electromagnetism-ppq',
           year: 'Y13',
           module: '3.7 Fields',
+          spec: '3.7.5 Magnetic fields, electromagnetic induction & AC',
+          rag: 'RED',
+          shortLabel: '3.7 Induction Sprint',
           format: 'Closed -> Open Book/Time Sprint',
           pacing: '15 min closed-book EM PPQs • 10 min open-book repair • 15 min mark scheme',
           lowStakes: false,
@@ -871,38 +1098,58 @@
           tip: 'State Faraday’s law (rate of change of flux linkage) and Lenz’s law (opposes change) with precision.',
           where: 'Physics & Maths Tutor -> Magnetic Fields topic PPQs + mark scheme, or AQA past papers.'
         },
-
-        // --- YEAR 13: 3.8 Nuclear Physics ---
+        {
+          id: 'y13-3-7-po-faraday-ac',
+          year: 'Y13',
+          module: '3.7 Fields',
+          spec: '3.7.5 Faraday’s law, Lenz’s law & transformers',
+          rag: 'RED',
+          shortLabel: '3.7 Faraday & AC',
+          format: 'Physics Online + Active Recall',
+          pacing: '5 min flux vs flux linkage • 20 min Physics Online + notes • 15 min closed-note recall',
+          lowStakes: true,
+          title: 'Physics Online: Electromagnetic Induction & Transformers',
+          detail: 'Watch Physics Online clips on Faraday/Lenz’s law and transformers; make structured notes, then test yourself on induced emf and eddy-current losses.',
+          tip: 'Laminated soft-iron cores reduce eddy currents and keep energy losses low.',
+          where: 'YouTube -> Physics Online (or Science Shorts / ZPhysics) -> Electromagnetic Induction & Transformers.'
+        },
         {
           id: 'y13-3-8-nuclear-ppq',
           year: 'Y13',
           module: '3.8 Nuclear Physics',
+          spec: '3.8.1 Radioactivity, nuclear radius, mass & energy',
+          rag: 'RED',
+          shortLabel: '3.8 Nuclear PPQ',
           format: 'Module PPQ Set',
           pacing: '5 min decay & E=mc² check • 25 min PPQs • 10 min mark-scheme review',
           lowStakes: false,
           title: '3.8 Radioactive Decay, Binding Energy & Fission PPQ',
           detail: 'Work through AQA Nuclear PPQs on λ, half-life, nuclear radius R = R₀A¹/³, mass defect/binding energy, and fission reactors, then mark in full.',
           tip: 'Binding energy is energy required to separate nucleons—do not confuse it with binding energy per nucleon.',
-          where: 'Physics & Maths Tutor -> Nuclear Physics topic PPQs + mark scheme, or class folder.'
+          where: 'Physics & Maths Tutor -> Nuclear Physics topic PPQs + mark scheme.'
         },
         {
           id: 'y13-3-8-flashcards',
           year: 'Y13',
           module: '3.8 Nuclear Physics',
+          spec: '3.8.1 Nuclear definitions, safety & reactor roles',
+          rag: 'RED',
+          shortLabel: '3.8 Nuclear Cards',
           format: 'Flashcards + Look-Cover-Write',
           pacing: '15 min make 12 cards • 15 min Look-Cover-Write-Check • 10 min re-test misses',
           lowStakes: true,
           title: '3.8 Make & Drill 12 Nuclear Physics Cards',
           detail: 'Create or test 12 flashcards (activity, decay constant, half-life, mass defect, binding energy, unified atomic mass unit, moderator, control rods, coolant, inverse-square law).',
           tip: 'Be ready to explain why a moderator slows neutrons and how control rods regulate the chain reaction.',
-          where: 'Grab blank flashcards from the cupboard/tray + check your Y13 Definitions Pack or notes.'
+          where: 'Grab blank flashcards from the cupboard + check AQA 7408 vocabulary / your notes.'
         },
-
-        // --- YEAR 13: 3.12 Turning Points in Physics (Option) ---
         {
           id: 'y13-3-12-electron-light-ppq',
           year: 'Y13',
           module: '3.12 Turning Points in Physics',
+          spec: '3.12.1–3.12.2 Discovery of the electron & wave-particle duality',
+          rag: 'RED',
+          shortLabel: '3.12 Electron & Light',
           format: 'Module PPQ Set',
           pacing: '5 min key experiments recap • 25 min PPQs • 10 min mark-scheme check',
           lowStakes: false,
@@ -915,18 +1162,24 @@
           id: 'y13-3-12-relativity-whiteboard',
           year: 'Y13',
           module: '3.12 Turning Points in Physics',
+          spec: '3.12.3 Special relativity postulates & Lorentz factor',
+          rag: 'RED',
+          shortLabel: '3.12 Relativity Dump',
           format: 'Whiteboard Brain-Dump & Check',
           pacing: '15 min whiteboard brain-dump • 15 min postulates & Lorentz factor • 10 min notes check',
           lowStakes: true,
           title: '3.12 Whiteboard Dump: Michelson–Morley & Relativity',
-          detail: 'Brain-dump the Michelson–Morley null result, Einstein’s two postulates, time dilation, length contraction, and relativistic mass/energy on a whiteboard.',
+          detail: 'Brain-dump the Michelson–Morley null result, Einstein’s two postulates, time dilation, length contraction, and relativistic mass/energy on a whiteboard, then check notes.',
           tip: 'Always identify proper time t₀ (same place in that frame) and proper length l₀ (at rest in that frame).',
-          where: 'Grab a mini-whiteboard & markers from the cupboard/tray, then check your Turning Points notes.'
+          where: 'Grab a mini-whiteboard & markers from the cupboard, then check your Turning Points notes.'
         },
         {
           id: 'y13-3-12-po-turning-points',
           year: 'Y13',
           module: '3.12 Turning Points in Physics',
+          spec: '3.12.3 Michelson–Morley experiment & special relativity',
+          rag: 'RED',
+          shortLabel: '3.12 Relativity Recall',
           format: 'Physics Online + Active Recall',
           pacing: '5 min spec check • 20 min Physics Online + notes • 15 min closed-note recall',
           lowStakes: true,
@@ -935,121 +1188,110 @@
           tip: 'Muon decay in the atmosphere is classic experimental evidence for relativistic time dilation.',
           where: 'YouTube -> Physics Online (or Science Shorts / ZPhysics) -> Turning Points / Special Relativity.'
         },
-
-        // --- BOTH Y12 & Y13: Cross-Cutting Solo Revision Blocks ---
         {
           id: 'both-veritasium-critique',
           year: 'BOTH',
-          module: 'AQA 7408 Big Ideas & Critique',
+          module: '3.1–3.12 AQA 7408 Big Ideas',
+          spec: 'Cross-spec conceptual links & scientific reasoning',
+          rag: 'RED',
+          shortLabel: 'Veritasium Critique',
           format: 'Veritasium + 5-Point AQA Critique',
           pacing: '15 min watch Veritasium video • 15 min write 5-point critique • 10 min AQA spec link',
           lowStakes: true,
           title: 'Veritasium Choice + 5-Point Physics & AQA Critique',
           detail: 'Watch a Veritasium video of your choice, then write 5 numbered points: key physics idea, common misconception addressed, AQA 7408 link, maths/model used, and one question it raises.',
           tip: 'Go beyond "it was cool"—tie the physical mechanism to AQA terminology and principles.',
-          where: 'YouTube -> Veritasium (pick a physics topic) + AQA A-Level Physics specification or your notes.'
+          where: 'YouTube -> Veritasium (pick a physics topic) + AQA 7408 specification or your notes.'
         },
         {
           id: 'both-closed-open-ppq-ladder',
           year: 'BOTH',
-          module: 'Exam Technique & Pacing',
+          module: '3.1–3.12 Exam Technique',
+          spec: 'Exam technique, extended response & mark-scheme precision',
+          rag: 'RED',
+          shortLabel: 'Exam Sprint Ladder',
           format: 'Closed -> Open Book/Time Sprint',
           pacing: '15 min closed-book/timed • 10 min open-book/open-time finish • 15 min mark scheme',
           lowStakes: false,
           title: 'Exam Ladder: Closed-Time -> Open-Book PPQ Finish',
           detail: 'Start with a 15-minute closed-book timed burst on a past paper set, switch to open-book/open-time to finish tough parts, then mark with the official mark scheme.',
           tip: 'Notice which marks you got under timed pressure vs which needed extra time or formula lookup.',
-          where: 'Physics & Maths Tutor topic PPQs, AQA past papers, or your class/department folder.'
+          where: 'Physics & Maths Tutor topic PPQs or AQA past papers.'
         },
         {
           id: 'both-flashcard-factory',
           year: 'BOTH',
-          module: 'Key Definitions & Equations',
+          module: '3.1–3.12 Definitions & Laws',
+          spec: 'AQA 7408 definitions, conditions & equations',
+          rag: 'RED',
+          shortLabel: '15 Recall Cards',
           format: 'Flashcards + Look-Cover-Write',
           pacing: '15 min make 15 cards • 15 min Look-Cover-Write-Check • 10 min rapid self-quiz',
           lowStakes: true,
           title: 'Flashcard Factory: 15 Definitions & Equations + Drill',
           detail: 'Make 15 flashcards from your weakest topic (term/equation on front, exact AQA wording & conditions on back), then drill them using Look, Cover, Write, Check.',
           tip: 'Include conditions like "provided temperature remains constant" or "for a fixed mass of gas".',
-          where: 'Grab blank flashcards from the cupboard/tray + check your Y12/Y13 Definitions Pack or textbook.'
+          where: 'Grab blank flashcards from the cupboard + check AQA 7408 vocabulary / your notes.'
         },
         {
           id: 'both-whiteboard-diagram-dump',
           year: 'BOTH',
-          module: 'Visual Models & Graphs',
+          module: '3.1–3.12 Graphs & Diagrams',
+          spec: 'Experimental graphs, fields, waves & circuit diagrams',
+          rag: 'RED',
+          shortLabel: 'Graph & Diagram Dump',
           format: 'Whiteboard Brain-Dump & Check',
-          pacing: '15 min draw & label diagrams • 10 min check textbook/notes • 15 min re-draw flaws',
+          pacing: '15 min draw & label diagrams • 10 min check notes • 15 min re-draw flaws',
           lowStakes: true,
           title: 'Whiteboard Brain-Dump: Annotated Diagrams & Graphs',
           detail: 'Pick a topic and draw every key diagram/graph from memory (circuits, field lines, wave profiles, energy levels, or graphs), then check your notes in a different colour.',
           tip: 'Label axes with quantities and units—never leave a graph axis blank.',
-          where: 'Grab a mini-whiteboard & markers from the cupboard/tray, then check your notes/textbook.'
+          where: 'Grab a mini-whiteboard & markers from the cupboard, then check your notes.'
         },
         {
           id: 'both-formula-unit-bootcamp',
           year: 'BOTH',
-          module: 'AQA Formula Sheet Mastery',
+          module: '3.1–3.12 Formulae & Units',
+          spec: 'AQA 7408 Data & Formulae sheet mastery',
+          rag: 'RED',
+          shortLabel: 'Formula & Unit Drill',
           format: 'Formula & Unit Conversion Drill',
           pacing: '10 min prefix & unit drill • 20 min multi-step substitutions • 10 min sig-fig/unit check',
           lowStakes: true,
           title: 'Formula & Unit Conversion Bootcamp (40 Mins)',
           detail: 'Take 10–12 multi-step calculation questions: write the formula, convert all units to SI base units first, rearrange cleanly, and check significant figures.',
           tip: 'Match significant figures in your final answer to the data given in the question (usually 2 or 3 s.f.).',
-          where: 'AQA Physics formula sheet + Physics & Maths Tutor calculation questions or class folder.'
+          where: 'AQA 7408 Data & Formulae sheet + PMT calculation questions.'
         },
         {
           id: 'both-rp-uncertainty-deep-dive',
           year: 'BOTH',
-          module: 'Required Practicals & Errors',
+          module: '3.1–3.12 Required Practicals',
+          spec: 'AQA 7408 Required Practicals 1–12 & error analysis',
+          rag: 'RED',
+          shortLabel: 'RP & Error Check',
           format: 'Required Practical & Errors',
           pacing: '10 min method & variables • 20 min uncertainty & graph analysis • 10 min mark scheme',
           lowStakes: false,
           title: 'Required Practical Walkthrough: Method, Graph & Errors',
           detail: 'Pick a required practical you find tricky: outline independent/dependent/control variables, linearising a graph (y = mx + c), and major sources of error.',
           tip: 'Whenever a question asks how to reduce uncertainty, tie it to a specific instrument or measurement step.',
-          where: 'Class folder required practical sheets, PMT RP guide, or Physics Online / Science Shorts.'
-        },
-        {
-          id: 'y12-3-5-po-circuits',
-          year: 'Y12',
-          module: '3.5 Electricity',
-          format: 'Physics Online + Active Recall',
-          pacing: '5 min circuit puzzle • 20 min Physics Online + notes • 15 min closed-note recall',
-          lowStakes: true,
-          title: 'Physics Online: Potential Dividers & Internal Resistance',
-          detail: 'Watch Physics Online videos on potential dividers and internal resistance; write neat notes and recreate the ε = V + Ir graph explanation from memory.',
-          tip: 'Terminal pd V = ε − Ir: as current I increases, lost volts Ir increases so V drops.',
-          where: 'YouTube -> Physics Online (or Science Shorts / ZPhysics) -> Potential Dividers & Internal Resistance.'
-        },
-        {
-          id: 'y13-3-7-po-faraday-ac',
-          year: 'Y13',
-          module: '3.7 Fields',
-          format: 'Physics Online + Active Recall',
-          pacing: '5 min flux vs flux linkage • 20 min Physics Online + notes • 15 min closed-note recall',
-          lowStakes: true,
-          title: 'Physics Online: Electromagnetic Induction & Transformers',
-          detail: 'Watch Physics Online clips on Faraday/Lenz’s law and transformers; make structured notes, then test yourself on induced emf and eddy-current losses.',
-          tip: 'Laminated soft-iron cores reduce eddy currents and keep energy losses low.',
-          where: 'YouTube -> Physics Online (or Science Shorts / ZPhysics) -> Electromagnetic Induction & Transformers.'
+          where: 'PMT Required Practical notes or Physics Online / Science Shorts.'
         }
       ];
 
-      // Warm buff/cream/slate/teal segment palette paired with #182026 ink
-      const WHEEL_COLORS = [
-        '#F3ECD8', // warm buff
-        '#DCE7F3', // soft physics slate-blue
-        '#DDF0E8', // soft sage tint
-        '#F7E3C6', // warm ochre-buff
-        '#E6E1F5', // soft periwinkle tint
-        '#F5D9CE', // soft terracotta tint
-        '#D5ECEA', // soft teal tint
-        '#EFE6C8', // golden cream
-      ];
+      // RAG wheel segment colours: soft red, light yellow (amber), and soft green
+      const RAG_COLORS = {
+        RED: '#FEE2E2',
+        AMBER: '#FEF3C7',
+        GREEN: '#DCFCE7',
+      };
 
       // Application State
       let tasks = [];
       let winsData = { todayDate: getTodayKey(), today: 0, total: 0 };
+      let sessionHistory = [];
+      let optedOutModules = new Set();
       let selectedYearFilter = 'ALL'; // 'Y12' | 'Y13' | 'ALL'
       let lowStakesOnly = false;
       let editorFilter = 'ALL';
@@ -1059,10 +1301,12 @@
       let isSpinning = false;
       let currentTask = null;
 
-      // 40-Minute Session Timer state
+      // Session Timer state (Date.now() + Screen Wake Lock)
       let remainingSeconds = sessionDurationSeconds;
       let timerInterval = null;
       let isTimerRunning = false;
+      let targetEndTimeMs = null;
+      let wakeLockSentinel = null;
 
       // DOM References
       const wheelCanvas = document.getElementById('wheel-canvas');
@@ -1075,27 +1319,40 @@
       const emptyPoolBox = document.getElementById('empty-pool-box');
       const lowStakesPillBtn = document.getElementById('low-stakes-pill-btn');
       const lowStakesDot = document.getElementById('low-stakes-dot');
+      const moduleOptoutContainer = document.getElementById('module-optout-container');
+      const resetModulesBtn = document.getElementById('reset-modules-btn');
 
       // Card DOM
       const cardYearBadge = document.getElementById('card-year-badge');
       const cardModuleBadge = document.getElementById('card-module-badge');
       const cardFormatBadge = document.getElementById('card-format-badge');
+      const cardSpecRef = document.getElementById('card-spec-ref');
       const cardTaskTitle = document.getElementById('card-task-title');
       const cardTaskPacing = document.getElementById('card-task-pacing');
       const cardTaskDetail = document.getElementById('card-task-detail');
       const cardTaskWhere = document.getElementById('card-task-where');
       const cardTaskTip = document.getElementById('card-task-tip');
       const feedbackToast = document.getElementById('feedback-toast');
+      const feedbackToastText = document.getElementById('feedback-toast-text');
+      const toastUndoBtn = document.getElementById('toast-undo-btn');
 
       // Timer DOM
       const timerPanel = document.getElementById('timer-panel');
       const timerDisplay = document.getElementById('timer-display');
       const timerStatusLabel = document.getElementById('timer-status-label');
+      const timerPhaseLabel = document.getElementById('timer-phase-label');
       const timerStartPauseBtn = document.getElementById('timer-start-pause-btn');
       const timerResetBtn = document.getElementById('timer-reset-btn');
       const timerProgressBar = document.getElementById('timer-progress-bar');
 
-      // Wins DOM
+      // Wins & History Modal DOM
+      const openHistoryModalBtn = document.getElementById('open-history-modal-btn');
+      const historyModal = document.getElementById('history-modal');
+      const closeHistoryModalBtn = document.getElementById('close-history-modal-btn');
+      const doneHistoryModalBtn = document.getElementById('done-history-modal-btn');
+      const modalWinsToday = document.getElementById('modal-wins-today');
+      const modalWinsTotal = document.getElementById('modal-wins-total');
+      const historyLogList = document.getElementById('history-log-list');
       const winsTodayEl = document.getElementById('wins-today');
       const winsTotalEl = document.getElementById('wins-total');
 
@@ -1129,6 +1386,8 @@
       const taskScaffoldingInput = document.getElementById('task-scaffolding-input');
       const taskTitleInput = document.getElementById('task-title-input');
       const taskPacingInput = document.getElementById('task-pacing-input');
+      const taskSpecInput = document.getElementById('task-spec-input');
+      const taskRagInput = document.getElementById('task-rag-input');
       const taskDetailInput = document.getElementById('task-detail-input');
       const taskTipInput = document.getElementById('task-tip-input');
       const taskWhereInput = document.getElementById('task-where-input');
@@ -1139,9 +1398,14 @@
       const importJsonInput = document.getElementById('import-json-input');
       const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
 
-      /**
-       * Returns YYYY-MM-DD in local time for tracking daily completed 40-minute blocks.
-       */
+      function getCleanCurrentUrl() {
+        try {
+          return window.location.origin + window.location.pathname;
+        } catch (_) {
+          return 'https://alexdgoldring-blip.github.io/';
+        }
+      }
+
       function getTodayKey() {
         const now = new Date();
         const y = now.getFullYear();
@@ -1150,33 +1414,53 @@
         return `${y}-${m}-${d}`;
       }
 
-      /**
-       * Safely loads persisted 40-minute blocks and win counts from localStorage.
-       */
+      function normalizeTask(t, idx) {
+        const rags = ['RED', 'AMBER', 'GREEN'];
+        return {
+          ...t,
+          enabled: t.enabled !== false,
+          lowStakes: Boolean(t.lowStakes),
+          rag: rags.includes(t.rag) ? t.rag : 'RED',
+          spec: t.spec || `${t.module} (AQA 7408)`,
+          shortLabel: t.shortLabel || t.title,
+          format: t.format || t.scaffolding || '40-Min Solo Block',
+          pacing: t.pacing || '5 min setup • 25 min focused core action • 10 min self-check',
+          where: t.where || 'Physics & Maths Tutor (AQA A-Level Physics), PhET/oPhysics, or grab equipment from the cupboard.',
+        };
+      }
+
       function loadState() {
+        let savedVersion = 0;
+        try {
+          savedVersion = Number(localStorage.getItem(STORAGE_KEYS.VERSION) || 0);
+        } catch (_) {}
+
         try {
           const rawTasks = localStorage.getItem(STORAGE_KEYS.TASKS);
-          if (rawTasks) {
+          if (savedVersion < SCHEMA_VERSION || !rawTasks) {
+            tasks = DEFAULT_TASKS.map((t, i) => normalizeTask({ ...t, enabled: true }, i));
+            saveTasks();
+            localStorage.setItem(STORAGE_KEYS.VERSION, String(SCHEMA_VERSION));
+          } else {
             const parsed = JSON.parse(rawTasks);
             if (Array.isArray(parsed) && parsed.length > 0) {
-              tasks = parsed.map(t => ({
-                ...t,
-                enabled: t.enabled !== false,
-                lowStakes: Boolean(t.lowStakes),
-                format: t.format || t.scaffolding || '40-Min Solo Block',
-                pacing: t.pacing || '5 min setup • 25 min focused core action • 10 min self-check',
-                where: t.where || 'Physics & Maths Tutor (AQA A-Level Physics), class folder, or grab equipment from the cupboard.',
-              }));
+              tasks = parsed.map((t, i) => normalizeTask(t, i));
             } else {
-              tasks = DEFAULT_TASKS.map(t => ({ ...t, enabled: true }));
+              tasks = DEFAULT_TASKS.map((t, i) => normalizeTask({ ...t, enabled: true }, i));
             }
-          } else {
-            tasks = DEFAULT_TASKS.map(t => ({ ...t, enabled: true }));
           }
         } catch (err) {
-          console.error('Failed to load tasks from localStorage:', err);
-          tasks = DEFAULT_TASKS.map(t => ({ ...t, enabled: true }));
+          console.error('Failed to load tasks:', err);
+          tasks = DEFAULT_TASKS.map((t, i) => normalizeTask({ ...t, enabled: true }, i));
         }
+
+        try {
+          const rawOpt = localStorage.getItem(STORAGE_KEYS.OPTED_OUT_MODULES);
+          if (rawOpt) {
+            const arr = JSON.parse(rawOpt);
+            if (Array.isArray(arr)) optedOutModules = new Set(arr);
+          }
+        } catch (_) {}
 
         try {
           const rawWins = localStorage.getItem(STORAGE_KEYS.WINS);
@@ -1189,15 +1473,23 @@
           } else {
             winsData = { todayDate: todayKey, today: 0, total: 0 };
           }
-        } catch (err) {
-          console.error('Failed to load wins from localStorage:', err);
+        } catch (_) {
           winsData = { todayDate: getTodayKey(), today: 0, total: 0 };
         }
+
+        try {
+          const rawHist = localStorage.getItem(STORAGE_KEYS.HISTORY);
+          if (rawHist) {
+            const parsedHist = JSON.parse(rawHist);
+            if (Array.isArray(parsedHist)) sessionHistory = parsedHist.slice(0, 15);
+          }
+        } catch (_) {}
       }
 
       function saveTasks() {
         try {
           localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(tasks));
+          localStorage.setItem(STORAGE_KEYS.VERSION, String(SCHEMA_VERSION));
         } catch (err) {
           console.error('Failed to save tasks:', err);
         }
@@ -1211,6 +1503,20 @@
         }
       }
 
+      function saveHistory() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(sessionHistory.slice(0, 15)));
+        } catch (err) {
+          console.error('Failed to save history:', err);
+        }
+      }
+
+      function saveOptedOutModules() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.OPTED_OUT_MODULES, JSON.stringify(Array.from(optedOutModules)));
+        } catch (_) {}
+      }
+
       function renderWins() {
         const todayKey = getTodayKey();
         if (winsData.todayDate !== todayKey) {
@@ -1220,27 +1526,68 @@
         }
         winsTodayEl.textContent = String(winsData.today);
         winsTotalEl.textContent = String(winsData.total);
+        modalWinsToday.textContent = String(winsData.today);
+        modalWinsTotal.textContent = String(winsData.total);
       }
 
-      function showToast(message) {
-        feedbackToast.textContent = message;
+      function showToast(message, showUndo = false) {
+        feedbackToastText.textContent = message;
+        toastUndoBtn.classList.toggle('hidden', !showUndo);
         feedbackToast.classList.remove('hidden');
         clearTimeout(showToast._timer);
         showToast._timer = setTimeout(() => {
           feedbackToast.classList.add('hidden');
-        }, 3200);
+          toastUndoBtn.classList.add('hidden');
+        }, showUndo ? 6500 : 3200);
       }
 
-      /**
-       * Returns the active filtered 40-minute blocks for the wheel.
-       * Note: tasks marked 'BOTH' appear when Year 12, Year 13, or All is selected.
-       */
+      function getAvailableModulesForYear() {
+        const poolByYear = tasks.filter(t => {
+          if (!t.enabled) return false;
+          if (selectedYearFilter !== 'ALL' && t.year !== selectedYearFilter && t.year !== 'BOTH') {
+            return false;
+          }
+          return true;
+        });
+        const seen = [];
+        poolByYear.forEach(t => {
+          if (!seen.includes(t.module)) seen.push(t.module);
+        });
+        return seen;
+      }
+
+      function renderModuleOptoutChips() {
+        const mods = getAvailableModulesForYear();
+        moduleOptoutContainer.innerHTML = '';
+        mods.forEach(mod => {
+          const isExcluded = optedOutModules.has(mod);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors ${
+            isExcluded
+              ? 'bg-cream text-inkSoft border-navy/25 line-through opacity-75'
+              : 'bg-surface text-navy border-navy/50 hover:bg-buffDeep'
+          }`;
+          btn.title = isExcluded ? `Click to include ${mod}` : `Click to opt out of ${mod}`;
+          btn.textContent = mod;
+          btn.addEventListener('click', () => {
+            if (isSpinning) return;
+            if (optedOutModules.has(mod)) optedOutModules.delete(mod);
+            else optedOutModules.add(mod);
+            saveOptedOutModules();
+            refreshWheelPool();
+          });
+          moduleOptoutContainer.appendChild(btn);
+        });
+      }
+
       function getFilteredTasks() {
         return tasks.filter(task => {
           if (!task.enabled) return false;
           if (selectedYearFilter !== 'ALL') {
             if (task.year !== selectedYearFilter && task.year !== 'BOTH') return false;
           }
+          if (optedOutModules.has(task.module)) return false;
           if (lowStakesOnly && !task.lowStakes) return false;
           return true;
         });
@@ -1256,9 +1603,6 @@
         lowStakesDot.classList.toggle('bg-inkSoft/40', !lowStakesOnly);
       }
 
-      /**
-       * Updates filter buttons, pool badge, and redraws the wheel.
-       */
       function refreshWheelPool() {
         document.querySelectorAll('.year-btn').forEach(btn => {
           const isActive = btn.dataset.yearFilter === selectedYearFilter;
@@ -1268,6 +1612,7 @@
           btn.classList.toggle('text-ink', !isActive);
         });
 
+        renderModuleOptoutChips();
         syncLowStakesPill();
 
         const pool = getFilteredTasks();
@@ -1284,12 +1629,17 @@
           el.classList.toggle('cursor-not-allowed', el.disabled);
         });
 
+        if (hasPool && (!currentTask || !pool.some(t => t.id === currentTask.id))) {
+          selectTask(pool[0], false);
+        }
+
         drawWheel(pool);
       }
 
-      /**
-       * Sizes canvas cleanly for crisp HiDPI rendering and draws segments.
-       */
+      function getSliceFill(task) {
+        return RAG_COLORS[task.rag] || RAG_COLORS.RED;
+      }
+
       function drawWheel(pool) {
         const rect = wheelCanvas.getBoundingClientRect();
         const size = Math.max(220, Math.round(rect.width || 400));
@@ -1337,7 +1687,7 @@
           ctx.moveTo(cx, cy);
           ctx.arc(cx, cy, radius, a0, a1);
           ctx.closePath();
-          ctx.fillStyle = WHEEL_COLORS[idx % WHEEL_COLORS.length];
+          ctx.fillStyle = getSliceFill(task);
           ctx.fill();
           ctx.lineWidth = 2;
           ctx.strokeStyle = '#1B365D';
@@ -1350,15 +1700,16 @@
           ctx.textBaseline = 'middle';
           ctx.fillStyle = '#182026';
 
-          const fontSize = pool.length > 18 ? 10 : pool.length > 11 ? 11 : 12.5;
+          const fontSize = pool.length > 20 ? 10 : pool.length > 12 ? 11 : 12;
           ctx.font = `700 ${fontSize}px Inter, sans-serif`;
 
           const maxTextWidth = radius * 0.56;
-          let label = task.title;
+          const rawText = task.shortLabel || task.title;
+          let label = rawText;
           while (label.length > 4 && ctx.measureText(label).width > maxTextWidth) {
             label = label.slice(0, -1);
           }
-          if (label !== task.title) label = label.trimEnd() + '…';
+          if (label !== rawText) label = label.trimEnd() + '…';
 
           ctx.fillText(label, radius - 14, 0);
           ctx.restore();
@@ -1373,9 +1724,6 @@
         ctx.restore();
       }
 
-      /**
-       * Determines which segment sits under the top pointer (-PI/2) for a given angle.
-       */
       function getTaskAtAngle(pool, angle) {
         const n = pool.length;
         if (n === 0) return null;
@@ -1385,9 +1733,6 @@
         return pool[index];
       }
 
-      /**
-       * Spins the wheel smoothly with cubic-out easing.
-       */
       function spinWheel() {
         const pool = getFilteredTasks();
         if (isSpinning || pool.length === 0) return;
@@ -1433,9 +1778,15 @@
         return 'Y12 & Y13';
       }
 
-      /**
-       * Displays a selected 40-minute revision block and resets the session timer.
-       */
+      function syncRagButtons(ragValue) {
+        document.querySelectorAll('.rag-btn').forEach(btn => {
+          const active = btn.dataset.rag === ragValue;
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-navy', active);
+          btn.classList.toggle('scale-105', active);
+        });
+      }
+
       function selectTask(task, resetClock) {
         if (!task) return;
         currentTask = task;
@@ -1443,20 +1794,92 @@
         cardYearBadge.textContent = formatYearTag(task.year);
         cardModuleBadge.textContent = task.module;
         cardFormatBadge.textContent = task.format || task.scaffolding || '40-Min Solo Block';
+        cardSpecRef.textContent = task.spec || `${task.module} (AQA 7408)`;
         cardTaskTitle.textContent = task.title;
         cardTaskPacing.textContent = task.pacing || '5 min setup • 25 min focused core action • 10 min self-check';
         cardTaskDetail.textContent = task.detail;
-        cardTaskWhere.textContent = task.where || 'Physics & Maths Tutor (AQA A-Level Physics), class folder, or grab equipment from the cupboard.';
+        cardTaskWhere.textContent = task.where || 'Physics & Maths Tutor (AQA A-Level Physics), PhET/oPhysics, or cupboard supplies.';
         cardTaskTip.textContent = task.tip || 'Check AQA mark-scheme phrasing, units, and significant figures.';
+
+        syncRagButtons(task.rag || 'RED');
 
         if (resetClock) {
           resetTimer();
         }
       }
 
+      document.querySelectorAll('.rag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!currentTask) return;
+          const nextRag = btn.dataset.rag;
+          currentTask.rag = nextRag;
+          tasks = tasks.map(t => (t.id === currentTask.id ? { ...t, rag: nextRag } : t));
+          saveTasks();
+          syncRagButtons(nextRag);
+          drawWheel(getFilteredTasks());
+          const labelMap = { RED: 'Red', AMBER: 'Amber (Light Yellow)', GREEN: 'Green' };
+          showToast(`Set slice & confidence to ${labelMap[nextRag]}.`);
+        });
+      });
+
       /**
-       * 40-Minute Session Timer logic & gentle Web Audio chime.
+       * Parses phase descriptions & minute splits from pacing text for phase-aware display.
        */
+      function getCurrentPhaseText() {
+        const pacingStr = (currentTask && currentTask.pacing) || '5 min setup • 25 min focused core action • 10 min mark-scheme check';
+        const parts = pacingStr.split('•').map(s => s.trim()).filter(Boolean);
+        if (parts.length < 2) {
+          return `Paced block: ${pacingStr}`;
+        }
+
+        const elapsedSec = Math.max(0, sessionDurationSeconds - remainingSeconds);
+        const elapsedMins = elapsedSec / 60;
+        const totalMins = sessionDurationSeconds / 60;
+
+        // Extract leading numbers if present, else split proportionally
+        const parsedMins = parts.map(p => {
+          const m = p.match(/(\d+)\s*(?:min|mins|m\b)/i);
+          return m ? Number(m[1]) : null;
+        });
+
+        let thresholds = [];
+        if (parsedMins.every(n => n !== null && n > 0)) {
+          const sumParsed = parsedMins.reduce((a, b) => a + b, 0);
+          const scale = totalMins / sumParsed;
+          let acc = 0;
+          thresholds = parsedMins.map(n => {
+            acc += n * scale;
+            return acc;
+          });
+        } else {
+          thresholds = parts.map((_, idx) => ((idx + 1) / parts.length) * totalMins);
+        }
+
+        let phaseIdx = thresholds.findIndex(endMin => elapsedMins < endMin - 1e-6);
+        if (phaseIdx === -1) phaseIdx = parts.length - 1;
+
+        return `Phase ${phaseIdx + 1} of ${parts.length}: ${parts[phaseIdx]}`;
+      }
+
+      async function requestScreenWakeLock() {
+        try {
+          if ('wakeLock' in navigator && typeof navigator.wakeLock.request === 'function') {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+          }
+        } catch (_) {
+          // Ignore Wake Lock restrictions
+        }
+      }
+
+      async function releaseScreenWakeLock() {
+        try {
+          if (wakeLockSentinel) {
+            await wakeLockSentinel.release();
+            wakeLockSentinel = null;
+          }
+        } catch (_) {}
+      }
+
       function formatClock(sec) {
         const clamped = Math.max(0, sec);
         const mins = String(Math.floor(clamped / 60)).padStart(2, '0');
@@ -1468,6 +1891,7 @@
         timerDisplay.textContent = formatClock(remainingSeconds);
         const pct = sessionDurationSeconds > 0 ? (remainingSeconds / sessionDurationSeconds) * 100 : 0;
         timerProgressBar.style.width = `${pct}%`;
+        timerPhaseLabel.textContent = getCurrentPhaseText();
 
         document.querySelectorAll('.preset-btn').forEach(btn => {
           const mins = Number(btn.dataset.presetMins);
@@ -1484,7 +1908,7 @@
           timerStartPauseBtn.textContent = 'Start';
           timerPanel.classList.add('timer-finished');
         } else if (isTimerRunning) {
-          timerStatusLabel.textContent = 'Running (solo revision)';
+          timerStatusLabel.textContent = 'Running (screen kept awake)';
           timerStatusLabel.className = 'text-xs font-extrabold text-tealBadge';
           timerStartPauseBtn.textContent = 'Pause';
           timerPanel.classList.remove('timer-finished');
@@ -1497,30 +1921,19 @@
         }
       }
 
-      function playGentleChime() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const audioCtx = new AudioCtx();
-          const notes = [523.25, 659.25, 783.99];
-          notes.forEach((freq, i) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.value = freq;
+      function tickTimerFromClock() {
+        if (!isTimerRunning || !targetEndTimeMs) return;
+        const msLeft = targetEndTimeMs - Date.now();
+        const nextSec = Math.max(0, Math.ceil(msLeft / 1000));
+        remainingSeconds = nextSec;
 
-            const startAt = audioCtx.currentTime + i * 0.16;
-            gain.gain.setValueAtTime(0.0001, startAt);
-            gain.gain.exponentialRampToValueAtTime(0.07, startAt + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.55);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(startAt);
-            osc.stop(startAt + 0.6);
-          });
-        } catch (_) {
-          // Ignore audio errors if browser blocks audio
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          pauseTimer();
+          updateTimerUI();
+          showToast('40-minute block complete! Tap "Complete 40-Min Block (+1 Win)" to log it.');
+        } else {
+          updateTimerUI();
         }
       }
 
@@ -1530,30 +1943,22 @@
           remainingSeconds = sessionDurationSeconds;
         }
         isTimerRunning = true;
+        targetEndTimeMs = Date.now() + remainingSeconds * 1000;
+        requestScreenWakeLock();
         updateTimerUI();
 
-        timerInterval = setInterval(() => {
-          remainingSeconds -= 1;
-          if (remainingSeconds <= 0) {
-            remainingSeconds = 0;
-            clearInterval(timerInterval);
-            timerInterval = null;
-            isTimerRunning = false;
-            updateTimerUI();
-            playGentleChime();
-            showToast('40-minute block complete! Tap "Complete 40-Min Block (+1 Win)" to log it.');
-          } else {
-            updateTimerUI();
-          }
-        }, 1000);
+        clearInterval(timerInterval);
+        timerInterval = setInterval(tickTimerFromClock, 250);
       }
 
       function pauseTimer() {
         isTimerRunning = false;
+        targetEndTimeMs = null;
         if (timerInterval) {
           clearInterval(timerInterval);
           timerInterval = null;
         }
+        releaseScreenWakeLock();
         updateTimerUI();
       }
 
@@ -1568,9 +1973,64 @@
         resetTimer();
       }
 
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          if (isTimerRunning) {
+            tickTimerFromClock();
+            requestScreenWakeLock();
+          }
+        }
+      });
+
       /**
-       * Records +1 completed solo block and resets timer to the session duration.
+       * Session History Log & Undo support
        */
+      function renderHistoryList() {
+        historyLogList.innerHTML = '';
+        if (sessionHistory.length === 0) {
+          historyLogList.innerHTML = `<div class="p-4 rounded-2xl bg-buff border border-navy/20 text-xs sm:text-sm text-inkSoft text-center">No completed blocks logged yet. Tap <strong>Complete 40-Min Block (+1 Win)</strong> when you finish a block.</div>`;
+          return;
+        }
+
+        sessionHistory.forEach(entry => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-2xl bg-cream border border-navy/35 flex items-center justify-between gap-3';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-navy">${escapeHtml(entry.title)}</div>
+              <div class="text-[11px] text-inkSoft">${escapeHtml(entry.module)} • ${escapeHtml(entry.durationLabel)} • ${escapeHtml(entry.displayTime)}</div>
+            </div>
+          `;
+
+          const undoBtn = document.createElement('button');
+          undoBtn.type = 'button';
+          undoBtn.className = 'btn-press px-3 py-1.5 rounded-xl bg-buff hover:bg-buffDeep border border-navy text-xs font-extrabold text-roseBadge shrink-0 cursor-pointer';
+          undoBtn.textContent = 'Undo';
+          undoBtn.addEventListener('click', () => undoHistoryEntry(entry.id));
+
+          row.appendChild(undoBtn);
+          historyLogList.appendChild(row);
+        });
+      }
+
+      function undoHistoryEntry(entryId) {
+        const idx = sessionHistory.findIndex(item => item.id === entryId);
+        if (idx === -1) return;
+        const [removed] = sessionHistory.splice(idx, 1);
+        const todayKey = getTodayKey();
+        if (removed.dateKey === todayKey && winsData.today > 0) {
+          winsData.today -= 1;
+        }
+        if (winsData.total > 0) {
+          winsData.total -= 1;
+        }
+        saveHistory();
+        saveWins();
+        renderWins();
+        renderHistoryList();
+        showToast('Reverted accidental block completion.');
+      }
+
       function recordWin() {
         const todayKey = getTodayKey();
         if (winsData.todayDate !== todayKey) {
@@ -1579,17 +2039,59 @@
         }
         winsData.today += 1;
         winsData.total += 1;
+
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        const entry = {
+          id: 'win-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          dateKey: todayKey,
+          displayTime: `${todayKey} ${timeStr}`,
+          title: (currentTask && currentTask.title) || '40-Minute Revision Block',
+          module: (currentTask && currentTask.module) || 'AQA 7408',
+          durationLabel: `${Math.round(sessionDurationSeconds / 60)}m`,
+        };
+
+        sessionHistory.unshift(entry);
+        sessionHistory = sessionHistory.slice(0, 15);
+
         saveWins();
+        saveHistory();
         renderWins();
+        renderHistoryList();
         resetTimer();
-        showToast('⚡ +1 Block Completed! Ready for another spin or a break.');
+        showToast('⚡ +1 Block Completed! Ready for Wednesday Clinic log.', true);
       }
+
+      toastUndoBtn.addEventListener('click', () => {
+        if (sessionHistory.length > 0) {
+          undoHistoryEntry(sessionHistory[0].id);
+        }
+      });
+
+      openHistoryModalBtn.addEventListener('click', () => {
+        renderWins();
+        renderHistoryList();
+        historyModal.classList.remove('hidden');
+        historyModal.classList.add('flex');
+      });
+
+      function closeHistoryModal() {
+        historyModal.classList.add('hidden');
+        historyModal.classList.remove('flex');
+      }
+
+      closeHistoryModalBtn.addEventListener('click', closeHistoryModal);
+      doneHistoryModalBtn.addEventListener('click', closeHistoryModal);
+      historyModal.addEventListener('click', e => {
+        if (e.target === historyModal) closeHistoryModal();
+      });
 
       /**
        * Renders a crisp QR code SVG into #qr-code-box for the cupboard sign.
        */
       function renderQrCode(urlText) {
-        const cleanUrl = (urlText || window.location.href).trim() || 'https://example.org/40-min-physics';
+        const fallbackClean = getCleanCurrentUrl();
+        const cleanUrl = (urlText || fallbackClean).trim() || fallbackClean;
         qrUrlCaption.textContent = cleanUrl;
 
         const matrix = generateQrMatrix(cleanUrl);
@@ -1618,9 +2120,6 @@
         `;
       }
 
-      /**
-       * Compact QR Code generator (ISO/IEC 18004 byte mode, Error Correction Level L, Versions 1..10).
-       */
       function generateQrMatrix(text) {
         const bytes = new TextEncoder().encode(text);
         const len = bytes.length;
@@ -1890,9 +2389,11 @@
               <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-navy text-surface">${escapeHtml(formatYearTag(task.year))}</span>
               <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-buff border border-navy/30 text-ink">${escapeHtml(task.module)}</span>
               <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-tealBadge/10 text-tealBadge">${escapeHtml(task.format || task.scaffolding || '40-Min Block')}</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold border border-navy/25 text-ink" style="background:${escapeHtml(RAG_COLORS[task.rag] || RAG_COLORS.RED)}">${escapeHtml(task.rag || 'RED')}</span>
               ${task.lowStakes ? '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amberAccent/15 text-amberAccent">Low-Stakes Start</span>' : ''}
             </div>
             <div class="font-extrabold text-sm text-ink">${escapeHtml(task.title)}</div>
+            <div class="text-xs font-bold text-inkSoft mt-0.5">Spec: ${escapeHtml(task.spec || '')}</div>
             <div class="text-xs font-semibold text-navy/80 mt-0.5">${escapeHtml(task.pacing || '')}</div>
             <div class="text-xs text-inkSoft mt-0.5">${escapeHtml(task.detail)}</div>
             <div class="text-xs font-medium text-tealBadge mt-0.5">Where to find it: ${escapeHtml(task.where || '')}</div>
@@ -1955,6 +2456,8 @@
         taskScaffoldingInput.value = task.format || task.scaffolding || 'Module PPQ Set';
         taskTitleInput.value = task.title;
         taskPacingInput.value = task.pacing || '';
+        taskSpecInput.value = task.spec || '';
+        taskRagInput.value = task.rag || 'RED';
         taskDetailInput.value = task.detail;
         taskTipInput.value = task.tip || '';
         taskWhereInput.value = task.where || '';
@@ -1968,6 +2471,8 @@
         editTaskIdInput.value = '';
         taskTitleInput.value = '';
         taskPacingInput.value = '';
+        taskSpecInput.value = '';
+        taskRagInput.value = 'RED';
         taskDetailInput.value = '';
         taskTipInput.value = '';
         taskWhereInput.value = '';
@@ -1976,17 +2481,21 @@
         cancelEditBtn.classList.add('hidden');
       }
 
-      // Event Listeners: Year Filter & Low-Stakes Start Pill
+      // Event Listeners: Year Filter, Module Opt-Outs & Low-Stakes Start Pill
       document.querySelectorAll('.year-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (isSpinning) return;
           selectedYearFilter = btn.dataset.yearFilter;
           refreshWheelPool();
-          const pool = getFilteredTasks();
-          if (pool.length > 0 && (!currentTask || !pool.some(t => t.id === currentTask.id))) {
-            selectTask(pool[0], false);
-          }
         });
+      });
+
+      resetModulesBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        optedOutModules.clear();
+        saveOptedOutModules();
+        refreshWheelPool();
+        showToast('All modules enabled on the wheel.');
       });
 
       lowStakesPillBtn.addEventListener('click', () => {
@@ -1995,7 +2504,7 @@
         refreshWheelPool();
       });
 
-      // Timer Preset Buttons (default 40m + 25m / 10m options)
+      // Timer Preset Buttons
       document.querySelectorAll('.preset-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const mins = Number(btn.dataset.presetMins);
@@ -2016,9 +2525,27 @@
       timerResetBtn.addEventListener('click', resetTimer);
       doneWinBtn.addEventListener('click', recordWin);
 
+      // Spacebar shortcut: Spin if timer isn't running, else Start/Pause timer (when no modal/input focused)
+      document.addEventListener('keydown', e => {
+        if (e.code !== 'Space') return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(tag)) return;
+        const anyModalOpen = [qrModal, guideModal, editorModal, historyModal].some(m => !m.classList.contains('hidden'));
+        if (anyModalOpen) return;
+        e.preventDefault();
+        if (!isSpinning && !isTimerRunning && remainingSeconds === sessionDurationSeconds) {
+          spinWheel();
+        } else if (isTimerRunning) {
+          pauseTimer();
+        } else {
+          startTimer();
+        }
+      });
+
       // QR Modal Events
       openQrModalBtn.addEventListener('click', () => {
-        const savedUrl = localStorage.getItem(STORAGE_KEYS.CUSTOM_QR_URL) || window.location.href;
+        const cleanUrl = getCleanCurrentUrl();
+        const savedUrl = localStorage.getItem(STORAGE_KEYS.CUSTOM_QR_URL) || cleanUrl;
         qrCustomUrlInput.value = savedUrl;
         renderQrCode(savedUrl);
         qrModal.classList.remove('hidden');
@@ -2038,7 +2565,7 @@
       });
 
       qrApplyUrlBtn.addEventListener('click', () => {
-        const val = qrCustomUrlInput.value.trim() || window.location.href;
+        const val = qrCustomUrlInput.value.trim() || getCleanCurrentUrl();
         try {
           localStorage.setItem(STORAGE_KEYS.CUSTOM_QR_URL, val);
         } catch (_) {}
@@ -2047,7 +2574,7 @@
       });
 
       copyLinkBtn.addEventListener('click', () => {
-        const linkText = qrCustomUrlInput.value.trim() || window.location.href;
+        const linkText = qrCustomUrlInput.value.trim() || getCleanCurrentUrl();
         const tempInput = document.createElement('input');
         tempInput.value = linkText;
         document.body.appendChild(tempInput);
@@ -2121,6 +2648,8 @@
         if (!title || !moduleName || !detail) return;
 
         const pacingVal = taskPacingInput.value.trim() || '5 min setup • 25 min focused core action • 10 min self-check';
+        const specVal = taskSpecInput.value.trim() || `${moduleName} (AQA 7408)`;
+        const ragVal = ['RED', 'AMBER', 'GREEN'].includes(taskRagInput.value) ? taskRagInput.value : 'RED';
         const existingId = editTaskIdInput.value;
 
         if (existingId) {
@@ -2130,28 +2659,36 @@
                   ...t,
                   year: taskYearInput.value,
                   module: moduleName,
+                  spec: specVal,
+                  rag: ragVal,
                   format: taskScaffoldingInput.value,
                   title,
                   pacing: pacingVal,
                   detail,
                   tip: taskTipInput.value.trim(),
-                  where: taskWhereInput.value.trim() || 'Physics & Maths Tutor (AQA A-Level Physics), class folder, or cupboard supplies.',
+                  where: taskWhereInput.value.trim() || 'Physics & Maths Tutor (AQA A-Level Physics), PhET/oPhysics, or cupboard supplies.',
                   lowStakes: taskLowStakesInput.checked,
                 }
               : t
           );
+          if (currentTask && currentTask.id === existingId) {
+            currentTask = tasks.find(t => t.id === existingId) || currentTask;
+            selectTask(currentTask, false);
+          }
           showToast('40-minute block updated.');
         } else {
           const newTask = {
             id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             year: taskYearInput.value,
             module: moduleName,
+            spec: specVal,
+            rag: ragVal,
             format: taskScaffoldingInput.value,
             title,
             pacing: pacingVal,
             detail,
             tip: taskTipInput.value.trim(),
-            where: taskWhereInput.value.trim() || 'Physics & Maths Tutor (AQA A-Level Physics), class folder, or cupboard supplies.',
+            where: taskWhereInput.value.trim() || 'Physics & Maths Tutor (AQA A-Level Physics), PhET/oPhysics, or cupboard supplies.',
             lowStakes: taskLowStakesInput.checked,
             enabled: true,
           };
@@ -2193,19 +2730,21 @@
               showToast('JSON must contain a non-empty array of blocks.');
               return;
             }
-            tasks = parsed.map((item, idx) => ({
+            tasks = parsed.map((item, idx) => normalizeTask({
               id: item.id || `imported-${Date.now()}-${idx}`,
               year: ['Y12', 'Y13', 'BOTH'].includes(item.year) ? item.year : 'Y12',
               module: String(item.module || 'AQA Physics'),
+              spec: String(item.spec || `${item.module || 'AQA Physics'} (AQA 7408)`),
+              rag: ['RED', 'AMBER', 'GREEN'].includes(item.rag) ? item.rag : 'RED',
               format: String(item.format || item.scaffolding || '40-Min Solo Block'),
               title: String(item.title || 'Untitled Block'),
               pacing: String(item.pacing || '5 min setup • 25 min focused core action • 10 min self-check'),
               detail: String(item.detail || ''),
               tip: String(item.tip || ''),
-              where: String(item.where || 'Physics & Maths Tutor (AQA A-Level Physics), class folder, or cupboard supplies.'),
+              where: String(item.where || 'Physics & Maths Tutor (AQA A-Level Physics), PhET/oPhysics, or cupboard supplies.'),
               lowStakes: Boolean(item.lowStakes),
               enabled: item.enabled !== false,
-            }));
+            }, idx));
             saveTasks();
             renderEditorList();
             refreshWheelPool();
@@ -2219,12 +2758,12 @@
       });
 
       resetDefaultsBtn.addEventListener('click', () => {
-        tasks = DEFAULT_TASKS.map(t => ({ ...t, enabled: true }));
+        tasks = DEFAULT_TASKS.map((t, i) => normalizeTask({ ...t, enabled: true }, i));
         saveTasks();
         resetTaskForm();
         renderEditorList();
         refreshWheelPool();
-        showToast('Restored default 30 AQA 7408 40-minute blocks.');
+        showToast('Restored default AQA 7408 40-minute blocks.');
       });
 
       // Redraw wheel cleanly on resize
@@ -2232,11 +2771,15 @@
         drawWheel(getFilteredTasks());
       });
 
-      // Initial boot
+      // Initial boot (syncs card on load & refreshes pool)
       loadState();
       renderWins();
-      updateTimerUI();
       refreshWheelPool();
+      const initialPool = getFilteredTasks();
+      if (initialPool.length > 0) {
+        selectTask(initialPool[0], false);
+      }
+      updateTimerUI();
     })();
   </script>
 </body>
